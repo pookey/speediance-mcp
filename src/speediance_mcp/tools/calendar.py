@@ -86,8 +86,8 @@ def _names(items: list) -> list:
 
 
 def _course_row(c: dict) -> dict:
-    return {"courseCode": c.get("code"), "title": c.get("courseTitle"), "minutes": c.get("durationMinute"),
-            "difficulty": c.get("difficultyId")}
+    return {"courseCode": c.get("code"), "courseId": c.get("id"), "title": c.get("courseTitle"),
+            "minutes": c.get("durationMinute"), "difficulty": c.get("difficultyId")}
 
 
 def _schedule(program: dict) -> list:
