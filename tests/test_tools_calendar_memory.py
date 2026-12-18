@@ -38,6 +38,7 @@ class TestCalendarTools(unittest.TestCase):
         self.assertEqual(detail["structure"]["weekList"], ["Week 1", "Week 2"])
         day1, day2 = detail["schedule"][0]["days"]
         self.assertEqual(day1["courses"][0]["courseCode"], "c" * 24)
+        self.assertEqual(day1["courses"][0].get("courseId"), 2577)
         self.assertEqual(day2["courses"], [])
 
     def test_programs_query_also_lists_courses(self):
@@ -45,6 +46,7 @@ class TestCalendarTools(unittest.TestCase):
         self.assertNotIn("courses", calendar.browse_programs(app))
         got = calendar.browse_programs(app, query="strength")
         self.assertEqual([c["courseCode"] for c in got["courses"]], ["c" * 24])  # by category
+        self.assertEqual(got["courses"][0].get("courseId"), 2577)
         got = calendar.browse_programs(app, query="engine")
         self.assertEqual((got["count"], got["courses"][0]["title"]), (0, "Base & Engine #1"))  # by title
 
